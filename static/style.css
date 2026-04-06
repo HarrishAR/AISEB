@@ -23,7 +23,6 @@ body {
     pointer-events: none;
 }
 
-
 ::selection {
   color: #fff;
   background: #990073;
@@ -477,29 +476,116 @@ table {
   padding: 15px;
 }
 
-.camera{
-  margin-left: 0px auto;
-  margin-top: 100px;
-	width: 300px;
-	height: 175px;
+/* --- PREMIUM UI UPGRADE START --- */
+
+/* Modern Camera Card styling */
+.camera {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 350px; /* Increased size to 350px */
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid #00ff88; /* Green border for safe status */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    background: #000;
+}
+
+.camera.warning-active {
+    border-color: #ff3333; /* Red pulse for warning */
+    box-shadow: 0 0 25px rgba(255, 51, 51, 0.8);
 }
 
 #videoElement {
-	width: 280px;
-	height: 200px;
-  /* mirrored selfie camera */
-  /* transform: rotateY(180deg);
-  -webkit-transform:rotateY(180deg); */
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Optional: uncomment below if you want to mirror the camera feed */
+    /* transform: rotateY(180deg);
+    -webkit-transform:rotateY(180deg); */
 }
 
-/* .like {
-  border: none;
-  box-shadow: none;
-  font-size: 22px;
-  padding: 20px;
-  cursor: pointer;
-  border-radius: 12px;
-  position: absolute;
-  bottom: 50px;
-  right: 50px;
-} */
+/* Modal Dialog Box styling */
+.warning-modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(153, 0, 115, 0.85); /* Semi-transparent purple matching your theme */
+    backdrop-filter: blur(6px); /* Blurs the quiz behind the popup */
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none; /* Hidden by default */
+    transition: opacity 0.3s ease;
+}
+
+.warning-modal.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.warning-content {
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 450px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    border-top: 8px solid #ff3333;
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.warning-modal.show .warning-content {
+    transform: scale(1); /* Pop-in animation */
+}
+
+.warning-icon {
+    font-size: 55px;
+    color: #ff3333;
+    margin-bottom: 15px;
+}
+
+#warningTitle {
+    font-size: 26px;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+#warningMessage {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.warning-count {
+    background: #ffe6e6;
+    color: #ff3333;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+#acknowledgeBtn {
+    background: #ff3333;
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+#acknowledgeBtn:hover {
+    background: #cc0000;
+}
+/* --- PREMIUM UI UPGRADE END --- */

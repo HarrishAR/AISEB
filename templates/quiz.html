@@ -10,10 +10,17 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 </head>
 <body>
-    <!-- start quiz button  -->
+    <div id="warningModal" class="warning-modal">
+        <div class="warning-content">
+            <i class="fas fa-exclamation-triangle warning-icon"></i>
+            <h2 id="warningTitle">Malpractice Detected!</h2>
+            <p id="warningMessage">Please ensure you are facing the camera.</p>
+            <div class="warning-count" id="warningCountBox">Warning 1/5</div>
+            <button id="acknowledgeBtn">I Understand</button>
+        </div>
+    </div>
     <div class="start_btn"><button>Start Quiz</button></div>
 
-    <!-- info box  -->
     <div class="info_box">
         <div class="info-title"><span>Rules for the exam's quiz</span></div>
         <div class="info-list">
@@ -33,7 +40,6 @@
         </div>
     </div>
 
-    <!-- Quiz box  -->
     <div class="quiz_box">
         <header>
             <div class="title">Quizo</div>
@@ -55,15 +61,13 @@
         </footer>
     </div>
 
-    <!-- Result Box -->
     <div class="result_box">
         <div class="icon">
           <i class="fas fa-crown"></i>
         </div>
         <div class="complete_text">You've completed the Quiz!</div>
         <div class="score_text">
-          <!-- Here I've inserted Score Result from JavaScript -->
-        </div>
+          </div>
         <div class="wait_text">Wait ...</div>
         <div class="buttons">
           <button class="restart leaderboard show-modal hidden">
